@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haj Yatri Portal — UI Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kiswa:#14110F;
+  --kiswa-2:#221D19;
+  --kiswa-3:#332C26;
+  --brass:#B08948;
+  --brass-lite:#D9BC8A;
+  --green:#0E4F3F;
+  --green-lite:#E4EFEA;
+  --paper:#FAF8F5;
+  --sand:#EDE6DA;
+  --sand-2:#DCD2C2;
+  --ink:#1E1A17;
+  --ink-60:#6B6259;
+  --ink-40:#9A9086;
+  --amber:#B5761C;
+  --amber-bg:#FBF0DC;
+  --red:#9E3527;
+  --red-bg:#FAE9E6;
+  --ok:#2C6B52;
+  --ok-bg:#E4F0EA;
+  --line:#E3DACB;
+  --radius:10px;
+  --shadow:0 1px 2px rgba(20,17,15,.06), 0 8px 24px -12px rgba(20,17,15,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;
+  font-size:14.5px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0;line-height:1.15;letter-spacing:-.015em}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-ligatures:none}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+a{color:var(--green)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- LOGIN ---------- */
+#login{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr}
+.login-art{
+  background:var(--kiswa);
+  color:var(--sand);
+  padding:56px 52px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.login-art::after{
+  content:"";position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(176,137,72,.10) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(-45deg, rgba(176,137,72,.10) 0 1px, transparent 1px 22px);
+  pointer-events:none;
+}
+.login-art > *{position:relative;z-index:1}
+.brandmark{display:flex;align-items:center;gap:12px}
+.brandmark .star{width:30px;height:30px}
+.brandmark b{font-family:'Bricolage Grotesque';font-size:18px;letter-spacing:-.02em;color:#fff}
+.login-art h1{font-size:clamp(34px,4vw,50px);font-weight:700;color:#fff;max-width:11ch}
+.login-art h1 em{font-style:normal;color:var(--brass-lite)}
+.login-art p{color:#A9A096;max-width:38ch;margin:18px 0 0}
+.goldrule{height:1px;background:linear-gradient(90deg,var(--brass),transparent);margin:26px 0}
+.artstats{display:flex;gap:34px;flex-wrap:wrap}
+.artstats div span{display:block;font-family:'IBM Plex Mono';font-size:22px;color:var(--brass-lite)}
+.artstats div small{color:#7E766D;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+
+.login-form{display:flex;align-items:center;justify-content:center;padding:40px}
+.login-box{width:100%;max-width:390px}
+.login-box h2{font-size:26px;margin-bottom:6px}
+.login-box .sub{color:var(--ink-60);margin:0 0 26px}
+.demo-note{
+  background:var(--amber-bg);border:1px solid #EED9AE;color:#7A5310;
+  padding:11px 14px;border-radius:var(--radius);font-size:12.5px;margin-bottom:22px;
+}
+.role-pick{display:grid;gap:12px}
+.role-btn{
+  display:flex;align-items:center;gap:14px;text-align:left;width:100%;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:15px 16px;transition:border-color .15s, transform .15s, box-shadow .15s;
+}
+.role-btn:hover{border-color:var(--brass);transform:translateY(-1px);box-shadow:var(--shadow)}
+.role-btn .ic{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--sand)}
+.role-btn strong{display:block;font-size:14.5px}
+.role-btn small{color:var(--ink-60)}
+.role-btn .arw{margin-left:auto;color:var(--ink-40)}
+
+/* ---------- SHELL ---------- */
+#shell{display:grid;grid-template-columns:246px 1fr;min-height:100vh}
+aside{
+  background:var(--kiswa);color:#C9C0B5;padding:20px 14px;
+  display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow:auto;
+}
+.side-brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
+.side-brand b{font-family:'Bricolage Grotesque';color:#fff;font-size:15.5px;letter-spacing:-.02em}
+.side-brand small{display:block;color:#7E766D;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase}
+.navlabel{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#6A625A;padding:16px 10px 6px}
+.nav{
+  display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;
+  background:none;border:0;color:#C9C0B5;width:100%;text-align:left;font-size:13.5px;
+  transition:background .14s,color .14s;
+}
+.nav:hover{background:var(--kiswa-2);color:#fff}
+.nav.on{background:var(--kiswa-3);color:#fff;box-shadow:inset 2px 0 0 var(--brass)}
+.nav .dot{margin-left:auto;background:var(--brass);color:var(--kiswa);font-size:10.5px;font-weight:700;border-radius:20px;padding:1px 7px;font-family:'IBM Plex Mono'}
+.side-foot{margin-top:auto;padding-top:18px;border-top:1px solid var(--kiswa-3)}
+.side-user{display:flex;align-items:center;gap:10px;padding:8px}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--brass);color:var(--kiswa);display:grid;place-items:center;font-weight:700;font-size:12.5px;flex:none}
+.side-user b{color:#fff;font-size:13px;display:block;line-height:1.3}
+.side-user small{color:#7E766D;font-size:11px}
+.logout{background:none;border:0;color:#7E766D;font-size:12px;padding:6px 8px;text-decoration:underline}
+.logout:hover{color:#fff}
+
+main{min-width:0;display:flex;flex-direction:column}
+.topbar{
+  display:flex;align-items:center;gap:14px;padding:16px 30px;border-bottom:1px solid var(--line);
+  background:rgba(250,248,245,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:5;
+}
+.topbar h2{font-size:19px}
+.topbar .crumb{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-40);display:block;margin-bottom:2px}
+.topbar .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.view{padding:26px 30px 60px;max-width:1120px;width:100%}
+
+/* ---------- BITS ---------- */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-h{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.card-h h3{font-size:15.5px}
+.card-h .right{margin-left:auto}
+.card-b{padding:18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.mt{margin-top:16px}
+.muted{color:var(--ink-60)}
+.tiny{font-size:12.5px}
+
+.btn{
+  border:1px solid var(--kiswa);background:var(--kiswa);color:#fff;
+  padding:8px 15px;border-radius:8px;font-size:13.5px;font-weight:500;
+  transition:opacity .14s,transform .1s;
+}
+.btn:hover{opacity:.88}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink-40)}
+.btn.green{background:var(--green);border-color:var(--green)}
+.btn.danger{background:#fff;color:var(--red);border-color:#E4C6C0}
+.btn.sm{padding:5px 11px;font-size:12.5px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+
+.badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;
+  padding:3px 9px;border-radius:20px;letter-spacing:.02em;white-space:nowrap;
+}
+.badge::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.b-ok{background:var(--ok-bg);color:var(--ok)}
+.b-wait{background:var(--amber-bg);color:var(--amber)}
+.b-no{background:var(--red-bg);color:var(--red)}
+.b-mute{background:var(--sand);color:var(--ink-60)}
+.b-info{background:var(--green-lite);color:var(--green)}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{
+  text-align:left;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-40);font-weight:600;padding:10px 14px;border-bottom:1px solid var(--line);
+}
+td{padding:12px 14px;border-bottom:1px solid #F1EBE1;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#FCFAF7}
+.rowlink{cursor:pointer}
+
+.field{display:block;margin-bottom:14px}
+.field span{display:block;font-size:12px;font-weight:600;color:var(--ink-60);margin-bottom:5px}
+.field input,.field select,.field textarea{
+  width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--brass);outline-offset:0;border-color:transparent}
+.field.locked input{background:var(--sand);color:var(--ink-60)}
+
+.kv{display:grid;grid-template-columns:150px 1fr;gap:9px 16px;font-size:13.5px}
+.kv dt{color:var(--ink-60);font-size:12.5px}
+.kv dd{margin:0;font-weight:500}
+
+/* ---------- SIGNATURE: JOURNEY RAIL ---------- */
+.rail{padding:26px 18px 20px;position:relative}
+.rail-track{display:flex;align-items:flex-start;position:relative}
+.rail-track::before{
+  content:"";position:absolute;top:17px;left:6%;right:6%;height:2px;
+  background:repeating-linear-gradient(90deg,var(--sand-2) 0 6px,transparent 6px 12px);
+}
+.rail-fill{position:absolute;top:17px;left:6%;height:2px;background:var(--brass);transition:width .6s cubic-bezier(.4,0,.2,1)}
+.step{flex:1;text-align:center;position:relative;z-index:1;padding:0 4px}
+.step .node{
+  width:36px;height:36px;margin:0 auto 9px;display:grid;place-items:center;
+  background:var(--paper);border-radius:50%;
+}
+.step .node svg{width:26px;height:26px}
+.step .star-off{fill:none;stroke:var(--sand-2);stroke-width:1.6}
+.step .star-on{fill:var(--brass);stroke:var(--brass);stroke-width:1.6}
+.step .star-now{fill:none;stroke:var(--green);stroke-width:2.4}
+.step.now .node{box-shadow:0 0 0 4px var(--green-lite)}
+.step b{display:block;font-size:12.5px;font-weight:600}
+.step small{color:var(--ink-40);font-size:11px;display:block;margin-top:1px}
+.step.done b{color:var(--ink)}
+.step.todo b{color:var(--ink-40)}
+.step.now b{color:var(--green)}
+
+.stat{padding:16px 18px}
+.stat span{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-40);font-weight:600}
+.stat b{display:block;font-family:'IBM Plex Mono';font-size:27px;font-weight:500;margin-top:3px;letter-spacing:-.02em}
+.stat small{color:var(--ink-60);font-size:12px}
+
+.todo-item{display:flex;align-items:center;gap:13px;padding:13px 18px;border-bottom:1px solid #F1EBE1}
+.todo-item:last-child{border-bottom:0}
+.todo-item .n{width:26px;height:26px;border-radius:7px;background:var(--sand);display:grid;place-items:center;flex:none}
+.todo-item b{font-size:13.5px;display:block}
+.todo-item small{color:var(--ink-60);font-size:12.5px}
+.todo-item .btn{margin-left:auto;flex:none}
+
+.docrow{display:flex;align-items:center;gap:13px;padding:13px 18px;border-bottom:1px solid #F1EBE1}
+.docrow:last-child{border-bottom:0}
+.docrow .fi{width:34px;height:38px;border:1px solid var(--line);border-radius:5px;display:grid;place-items:center;font-size:9px;font-weight:700;color:var(--ink-40);font-family:'IBM Plex Mono';flex:none;background:#FCFAF7}
+.docrow .meta{min-width:0}
+.docrow .meta b{display:block;font-size:13.5px}
+.docrow .meta small{color:var(--ink-60);font-size:12px}
+.docrow .act{margin-left:auto;display:flex;gap:7px;align-items:center;flex:none}
+
+.notice{
+  display:flex;gap:12px;padding:13px 15px;border-radius:var(--radius);font-size:13px;
+  border:1px solid;align-items:flex-start;
+}
+.notice.warn{background:var(--amber-bg);border-color:#EED9AE;color:#7A5310}
+.notice.bad{background:var(--red-bg);border-color:#E9CDC7;color:#7C2A1F}
+.notice.good{background:var(--ok-bg);border-color:#C9E0D5;color:#1F5340}
+.notice b{display:block}
+
+.noti{display:flex;gap:13px;padding:14px 18px;border-bottom:1px solid #F1EBE1}
+.noti:last-child{border-bottom:0}
+.noti.unread{background:#FDFBF7}
+.noti .pip{width:7px;height:7px;border-radius:50%;background:var(--brass);margin-top:7px;flex:none}
+.noti.read .pip{background:var(--sand-2)}
+.noti b{display:block;font-size:13.5px}
+.noti p{margin:2px 0 0;color:var(--ink-60);font-size:12.5px}
+.noti time{margin-left:auto;color:var(--ink-40);font-size:11.5px;white-space:nowrap;flex:none}
+
+.filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.filters input,.filters select{padding:7px 11px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.filters input{min-width:210px}
+
+.empty{padding:44px 20px;text-align:center;color:var(--ink-60)}
+.empty b{display:block;font-family:'Bricolage Grotesque';font-size:16px;color:var(--ink);margin-bottom:4px}
+
+.receipt{border:1px dashed var(--sand-2);background:#FCFAF7;border-radius:var(--radius);padding:20px}
+.receipt .rh{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px dashed var(--sand-2);margin-bottom:14px}
+.receipt .line{display:flex;justify-content:space-between;padding:5px 0;font-size:13.5px}
+.receipt .line.tot{border-top:1px solid var(--sand-2);margin-top:9px;padding-top:11px;font-weight:700;font-size:15px}
+
+#toast{position:fixed;right:20px;bottom:20px;z-index:99;display:flex;flex-direction:column;gap:9px}
+.toast{
+  background:var(--kiswa);color:#fff;padding:11px 16px;border-radius:9px;font-size:13.5px;
+  box-shadow:0 10px 30px -10px rgba(0,0,0,.5);animation:pop .25s ease;max-width:330px;
+  border-left:3px solid var(--brass);
+}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.modal-bg{position:fixed;inset:0;background:rgba(20,17,15,.5);display:grid;place-items:center;z-index:50;padding:20px}
+.modal{background:#fff;border-radius:12px;width:100%;max-width:460px;box-shadow:0 24px 60px -20px rgba(0,0,0,.5)}
+
+.demo-strip{
+  background:var(--kiswa-2);color:#9A9086;font-size:11.5px;padding:6px 30px;
+  display:flex;gap:8px;align-items:center;letter-spacing:.02em;
+}
+.demo-strip b{color:var(--brass-lite);font-weight:600}
+
+@media(max-width:900px){
+  #login{grid-template-columns:1fr}
+  .login-art{display:none}
+  #shell{grid-template-columns:1fr}
+  aside{position:fixed;left:0;top:0;bottom:0;width:246px;transform:translateX(-100%);transition:transform .25s;z-index:40}
+  aside.open{transform:none}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .view{padding:18px 16px 60px}
+  .topbar{padding:13px 16px}
+  .rail-track{flex-direction:column;gap:16px;align-items:stretch}
+  .rail-track::before,.rail-fill{display:none}
+  .step{display:flex;align-items:center;gap:12px;text-align:left}
+  .step .node{margin:0}
+  .kv{grid-template-columns:1fr}
+  .kv dt{margin-bottom:-6px}
+  .burger{display:grid!important}
+}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:34px;height:34px;place-items:center}
+</style>
+</head>
+<body>
+
+<svg style="display:none">
+  <symbol id="star8" viewBox="0 0 24 24">
+    <path d="M12 1.6l2.4 5.1 5.1-2.4-2.4 5.1 5.1 2.4-5.1 2.4 2.4 5.1-5.1-2.4L12 22.4l-2.4-5.1-5.1 2.4 2.4-5.1L1.8 12.2l5.1-2.4-2.4-5.1 5.1 2.4z" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<div id="root"></div>
+<div id="toast"></div>
+
+<script>
+/* =========================================================
+   MOCK DATA  — mirrors the 9 DB tables of the real project
+   ========================================================= */
+const DB = {
+  me: {
+    id: 12, name:"Abdul Rehman Shaikh", email:"a.shaikh@example.com", phone:"+91 98250 41122",
+    dob:"1968-04-12", gender:"Male", city:"Ahmedabad", state:"Gujarat", pincode:"380001",
+    address:"14, Rakhial Road, Nr. Jama Masjid, Ahmedabad",
+    passport_no:"Z4821096", passport_expiry:"2031-09-30",
+    aadhaar_no:"XXXX XXXX 4417", emergency:"Sameer Shaikh — +91 90999 33210",
+    profileComplete:true
+  },
+  application: {
+    application_no:"HAJ2026-00142", haj_year:"2026", category:"Azizia",
+    cover_head:"Abdul Rehman Shaikh", companions:1,
+    embarkation:"Ahmedabad (AMD)",
+    status:"under_review", submitted_at:"14 Aug 2026, 11:24"
+  },
+  documents:[
+    {id:1, type:"Passport — front page",        file:"passport_front.pdf",  size:"842 KB", status:"verified", remarks:"", on:"15 Aug"},
+    {id:2, type:"Passport — address page",      file:"passport_back.pdf",   size:"610 KB", status:"verified", remarks:"", on:"15 Aug"},
+    {id:3, type:"Aadhaar card",                 file:"aadhaar.pdf",         size:"398 KB", status:"verified", remarks:"", on:"15 Aug"},
+    {id:4, type:"Photograph (white background)",file:"photo.jpg",           size:"1.1 MB", status:"rejected", remarks:"Background is not plain white. Re-upload with a white background.", on:"16 Aug"},
+    {id:5, type:"Medical fitness certificate",  file:"—",                   size:"—",      status:"missing",  remarks:"", on:"—"},
+    {id:6, type:"Cancelled cheque",             file:"cheque.pdf",          size:"221 KB", status:"pending",  remarks:"", on:"16 Aug"}
+  ],
+  fees:[
+    {label:"Haj package — Azizia category", amt:317000},
+    {label:"Embarkation charges (Ahmedabad)", amt:12500},
+    {label:"Portal processing fee", amt:500}
+  ],
+  payment:{ status:"pending", mode:"", reference_no:"", receipt_no:"", paid_at:"" },
+  accommodation:null,
+  transport:null,
+  notifications:[
+    {id:1, title:"Photograph rejected", body:"Your photograph was not accepted. Re-upload with a plain white background.", when:"16 Aug", read:false},
+    {id:2, title:"3 documents verified", body:"Passport pages and Aadhaar card have been verified by the Ahmedabad office.", when:"15 Aug", read:false},
+    {id:3, title:"Application received", body:"Application HAJ2026-00142 was submitted and is now under review.", when:"14 Aug", read:true},
+    {id:4, title:"Haj 2026 — last date extended", body:"The last date for submitting applications is now 31 August 2026.", when:"09 Aug", read:true}
+  ],
+  // ---- admin side ----
+  allApps:[
+    {no:"HAJ2026-00142", name:"Abdul Rehman Shaikh", city:"Ahmedabad", cat:"Azizia", docs:"3/6", pay:"pending", status:"under_review", on:"14 Aug"},
+    {no:"HAJ2026-00141", name:"Fatima Bano Ansari",  city:"Surat",     cat:"Green",  docs:"6/6", pay:"paid",    status:"approved",     on:"14 Aug"},
+    {no:"HAJ2026-00140", name:"Yusuf Ali Memon",     city:"Bharuch",   cat:"Azizia", docs:"6/6", pay:"paid",    status:"approved",     on:"13 Aug"},
+    {no:"HAJ2026-00139", name:"Salma Khatun Vohra",  city:"Vadodara",  cat:"Azizia", docs:"5/6", pay:"pending", status:"under_review", on:"13 Aug"},
+    {no:"HAJ2026-00138", name:"Ibrahim Patel",       city:"Ahmedabad", cat:"Green",  docs:"2/6", pay:"pending", status:"submitted",    on:"12 Aug"},
+    {no:"HAJ2026-00137", name:"Rukhsana Sheikh",     city:"Godhra",    cat:"Azizia", docs:"6/6", pay:"paid",    status:"rejected",     on:"11 Aug"}
+  ],
+  pendingPayments:[
+    {no:"HAJ2026-00139", name:"Salma Khatun Vohra", amt:330000, mode:"NEFT", ref:"SBIN0421889", on:"17 Aug"},
+    {no:"HAJ2026-00136", name:"Mohsin Qureshi",     amt:330000, mode:"Cheque", ref:"CHQ-004182", on:"16 Aug"}
+  ],
+  broadcasts:[
+    {title:"Haj 2026 — last date extended", when:"09 Aug", to:"All pilgrims"},
+    {title:"Medical camp at Ahmedabad office", when:"02 Aug", to:"Ahmedabad district"}
+  ]
+};
+
+const FEE_TOTAL = DB.fees.reduce((s,f)=>s+f.amt,0);
+const inr = n => "₹" + n.toLocaleString("en-IN");
+
+/* ========================= STATE ========================= */
+let S = { role:null, route:"dash", sel:null, sidebarOpen:false, filter:"", fstatus:"" };
+
+/* ========================= HELPERS ======================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function toast(msg){
+  const t = document.createElement("div");
+  t.className="toast"; t.textContent=msg;
+  $("#toast").appendChild(t);
+  setTimeout(()=>{t.style.opacity="0";t.style.transition="opacity .3s";setTimeout(()=>t.remove(),300)},2800);
+}
+function star(kind){ return `<svg viewBox="0 0 24 24"><use href="#star8" class="star-${kind}"/></svg>`; }
+
+const STATUS = {
+  verified:['b-ok','Verified'], pending:['b-wait','Pending'], rejected:['b-no','Rejected'],
+  missing:['b-mute','Not uploaded'], paid:['b-ok','Paid'],
+  approved:['b-ok','Approved'], under_review:['b-wait','Under review'],
+  submitted:['b-info','Submitted'], draft:['b-mute','Draft']
+};
+function badge(k){ const [c,l]=STATUS[k]||['b-mute',k]; return `<span class="badge ${c}">${l}</span>`; }
+
+/* --------- derived progress --------- */
+function steps(){
+  const docsOk = DB.documents.every(d=>d.status==="verified");
+  const paid   = DB.payment.status==="paid";
+  const appr   = DB.application.status==="approved";
+  const allot  = !!DB.accommodation;
+  return [
+    {k:"Registration", s:"Account created",      done:true},
+    {k:"Application",  s:"Form submitted",       done:true},
+    {k:"Documents",    s:docsOk?"All verified":"Verification pending", done:docsOk},
+    {k:"Payment",      s:paid?"Fees received":"Fees due",  done:paid},
+    {k:"Approval",     s:appr?"Application approved":"Awaiting office", done:appr},
+    {k:"Travel",       s:allot?"Room & flight allotted":"Not allotted yet", done:allot}
+  ];
+}
+
+/* ========================= LOGIN ========================= */
+function loginView(){
+  return `
+  <div id="login">
+    <div class="login-art">
+      <div class="brandmark">
+        <svg class="star" viewBox="0 0 24 24"><use href="#star8" style="fill:#B08948;stroke:#B08948;stroke-width:1.4"/></svg>
+        <b>Haj Yatri Portal</b>
+      </div>
+      <div>
+        <h1>One place for the <em>whole journey.</em></h1>
+        <p>Registration, documents, fees, room and flight — tracked from your application to your return.</p>
+        <div class="goldrule"></div>
+        <div class="artstats">
+          <div><span>6</span><small>Journey stages</small></div>
+          <div><span>2</span><small>Roles</small></div>
+          <div><span>9</span><small>Data tables</small></div>
+        </div>
+      </div>
+      <div style="color:#5F584F;font-size:11.5px">Haj Committee — Gujarat State Office, Ahmedabad</div>
+    </div>
+
+    <div class="login-form">
+      <div class="login-box">
+        <h2>Sign in</h2>
+        <p class="sub">Choose how you want to see the portal.</p>
+        <div class="demo-note"><b>Prototype.</b> Sample data only — nothing is saved. Both roles are unlocked so you can walk the full flow.</div>
+        <div class="role-pick">
+          <button class="role-btn" onclick="enter('pilgrim')">
+            <div class="ic">${star('on')}</div>
+            <div><strong>Pilgrim</strong><small>Apply, upload papers, pay, track</small></div>
+            <span class="arw">→</span>
+          </button>
+          <button class="role-btn" onclick="enter('admin')">
+            <div class="ic" style="background:var(--green-lite)">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#0E4F3F" stroke-width="1.8"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>
+            </div>
+            <div><strong>Haj Committee officer</strong><small>Verify papers, confirm fees, allot</small></div>
+            <span class="arw">→</span>
+          </button>
+        </div>
+        <p class="tiny muted" style="margin-top:26px">MCA Sem-III · System Development Project I · UI prototype</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ========================= NAV ========================== */
+const NAV = {
+  pilgrim:[
+    ["Your journey",[
+      ["dash","Dashboard"],["app","Application"],["docs","Documents"],
+      ["pay","Fees & receipt"],["travel","Room & travel"]
+    ]],
+    ["Account",[ ["profile","Profile"],["noti","Notifications"] ]]
+  ],
+  admin:[
+    ["Office",[
+      ["adash","Dashboard"],["aapps","Applications"],["averify","Document queue"],["apay","Payments"]
+    ]],
+    ["Communication",[ ["abroad","Announcements"] ]]
+  ]
+};
+const TITLES = {
+  dash:["Your journey","Dashboard"], app:["Your journey","Application"], docs:["Your journey","Documents"],
+  pay:["Your journey","Fees & receipt"], travel:["Your journey","Room & travel"],
+  profile:["Account","Profile"], noti:["Account","Notifications"],
+  adash:["Office","Dashboard"], aapps:["Office","Applications"], averify:["Office","Document queue"],
+  apay:["Office","Payments"], abroad:["Communication","Announcements"], appdetail:["Office","Application detail"]
+};
+
+function shell(){
+  const nav = NAV[S.role];
+  const unread = DB.notifications.filter(n=>!n.read).length;
+  const pendingDocs = DB.documents.filter(d=>d.status==="pending").length + 1;
+  const initials = S.role==="pilgrim" ? "AR" : "HC";
+  const [crumb,title] = TITLES[S.route] || ["",""];
+
+  return `
+  <div id="shell">
+    <aside class="${S.sidebarOpen?'open':''}">
+      <div class="side-brand">
+        <svg width="22" height="22" viewBox="0 0 24 24"><use href="#star8" style="fill:#B08948;stroke:#B08948;stroke-width:1.4"/></svg>
+        <div><b>Haj Yatri</b><small>${S.role==='admin'?'Officer console':'Pilgrim portal'}</small></div>
+      </div>
+      ${nav.map(([label,items])=>`
+        <div class="navlabel">${label}</div>
+        ${items.map(([k,t])=>{
+          let dot="";
+          if(k==="noti"&&unread) dot=`<span class="dot">${unread}</span>`;
+          if(k==="averify") dot=`<span class="dot">${pendingDocs}</span>`;
+          if(k==="apay"&&DB.pendingPayments.length) dot=`<span class="dot">${DB.pendingPayments.length}</span>`;
+          return `<button class="nav ${S.route===k?'on':''}" onclick="go('${k}')">${t}${dot}</button>`;
+        }).join("")}
+      `).join("")}
+      <div class="side-foot">
+        <div class="side-user">
+          <div class="avatar">${initials}</div>
+          <div><b>${S.role==='admin'?'Ahmedabad office':'Abdul Rehman'}</b><small>${S.role==='admin'?'Verification officer':'HAJ2026-00142'}</small></div>
+        </div>
+        <button class="logout" onclick="signout()">Sign out</button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="demo-strip">Prototype with sample data · <b>${S.role==='admin'?'Officer view':'Pilgrim view'}</b> · switch roles from Sign out</div>
+      <div class="topbar">
+        <button class="burger" onclick="S.sidebarOpen=!S.sidebarOpen;render()">☰</button>
+        <div><span class="crumb">${crumb}</span><h2>${title}</h2></div>
+        <div class="right">${topAction()}</div>
+      </div>
+      <div class="view">${routeView()}</div>
+    </main>
+  </div>`;
+}
+
+function topAction(){
+  if(S.role==="pilgrim") return `<span class="badge ${DB.application.status==='approved'?'b-ok':'b-wait'}">${DB.application.application_no}</span>`;
+  return `<button class="btn ghost sm" onclick="go('abroad')">New announcement</button>`;
+}
+
+/* ==================== PILGRIM VIEWS ===================== */
+function vDash(){
+  const st = steps();
+  const doneCount = st.filter(s=>s.done).length;
+  const nowIdx = st.findIndex(s=>!s.done);
+  const fillPct = nowIdx<0 ? 88 : (nowIdx/(st.length-1))*88;
+
+  const todos=[];
+  if(DB.documents.some(d=>d.status==="rejected")) todos.push(["Re-upload your photograph","Rejected — background must be plain white","docs","Fix now"]);
+  if(DB.documents.some(d=>d.status==="missing")) todos.push(["Upload medical fitness certificate","Required before approval","docs","Upload"]);
+  if(DB.payment.status!=="paid") todos.push([`Pay ${inr(FEE_TOTAL)}`,"Due before 31 August 2026","pay","Pay now"]);
+
+  return `
+  <div class="card">
+    <div class="card-h"><h3>Your journey</h3><span class="right tiny muted">${doneCount} of 6 stages done</span></div>
+    <div class="rail">
+      <div class="rail-track">
+        <div class="rail-fill" style="left:6%;width:${fillPct}%"></div>
+        ${st.map((s,i)=>{
+          const cls = s.done?"done":(i===nowIdx?"now":"todo");
+          const k = s.done?"on":(i===nowIdx?"now":"off");
+          return `<div class="step ${cls}"><div class="node">${star(k)}</div><div><b>${s.k}</b><small>${s.s}</small></div></div>`;
+        }).join("")}
+      </div>
+    </div>
+  </div>
+
+  ${todos.length?`
+  <div class="card mt">
+    <div class="card-h"><h3>Needs your attention</h3><span class="right badge b-wait">${todos.length}</span></div>
+    ${todos.map(([t,s,r,b],i)=>`
+      <div class="todo-item">
+        <div class="n mono tiny">${i+1}</div>
+        <div><b>${t}</b><small>${s}</small></div>
+        <button class="btn sm" onclick="go('${r}')">${b}</button>
+      </div>`).join("")}
+  </div>`:`
+  <div class="card mt"><div class="notice good" style="margin:18px"><div>✓</div><div><b>Nothing pending</b>Everything on your side is done. The office will update you here.</div></div></div>`}
+
+  <div class="grid g3 mt">
+    <div class="card stat"><span>Application</span><b class="mono" style="font-size:17px">${DB.application.application_no}</b><small>${badge(DB.application.status)}</small></div>
+    <div class="card stat"><span>Documents</span><b>${DB.documents.filter(d=>d.status==="verified").length}<span style="color:var(--ink-40)">/${DB.documents.length}</span></b><small>verified by office</small></div>
+    <div class="card stat"><span>Fees</span><b style="font-size:22px">${inr(FEE_TOTAL)}</b><small>${badge(DB.payment.status)}</small></div>
+  </div>
+
+  <div class="card mt">
+    <div class="card-h"><h3>Recent updates</h3><button class="btn ghost sm right" onclick="go('noti')">See all</button></div>
+    ${DB.notifications.slice(0,3).map(n=>`
+      <div class="noti ${n.read?'read':'unread'}">
+        <div class="pip"></div>
+        <div><b>${esc(n.title)}</b><p>${esc(n.body)}</p></div>
+        <time>${n.when}</time>
+      </div>`).join("")}
+  </div>`;
+}
+
+function vApp(){
+  const a = DB.application;
+  return `
+  <div class="grid g2">
+    <div class="card">
+      <div class="card-h"><h3>Application details</h3><span class="right">${badge(a.status)}</span></div>
+      <div class="card-b">
+        <dl class="kv">
+          <dt>Application number</dt><dd class="mono">${a.application_no}</dd>
+          <dt>Haj year</dt><dd>${a.haj_year}</dd>
+          <dt>Category</dt><dd>${a.category}</dd>
+          <dt>Cover head</dt><dd>${a.cover_head}</dd>
+          <dt>Companions</dt><dd>${a.companions}</dd>
+          <dt>Embarkation point</dt><dd>${a.embarkation}</dd>
+          <dt>Submitted on</dt><dd>${a.submitted_at}</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Edit application</h3></div>
+      <div class="card-b">
+        <div class="notice warn" style="margin-bottom:16px"><div>!</div><div><b>Locked while under review</b>Ask the office to reopen it if something is wrong.</div></div>
+        <label class="field locked"><span>Category</span><input value="${a.category}" disabled></label>
+        <label class="field locked"><span>Embarkation point</span><input value="${a.embarkation}" disabled></label>
+        <label class="field"><span>Companions travelling with you</span><input type="number" value="${a.companions}" disabled></label>
+        <button class="btn ghost" disabled>Save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <div class="card-h"><h3>Status history</h3></div>
+    <table><tbody>
+      <tr><td style="width:120px" class="mono tiny muted">14 Aug 11:24</td><td>Application submitted by pilgrim</td><td style="text-align:right">${badge('submitted')}</td></tr>
+      <tr><td class="mono tiny muted">15 Aug 09:40</td><td>Picked up for review — Ahmedabad office</td><td style="text-align:right">${badge('under_review')}</td></tr>
+      <tr><td class="mono tiny muted">16 Aug 15:02</td><td>Photograph rejected during document check</td><td style="text-align:right">${badge('rejected')}</td></tr>
+    </tbody></table>
+  </div>`;
+}
+
+function vDocs(){
+  const rej = DB.documents.filter(d=>d.status==="rejected");
+  return `
+  ${rej.length?`<div class="notice bad" style="margin-bottom:16px"><div>!</div><div><b>${rej.length} document needs to be re-uploaded</b>${esc(rej[0].remarks)}</div></div>`:""}
+  <div class="card">
+    <div class="card-h"><h3>Your documents</h3><span class="right tiny muted">PDF, JPG or PNG · up to 2 MB each</span></div>
+    ${DB.documents.map(d=>`
+      <div class="docrow">
+        <div class="fi">${d.file==="—"?"—":d.file.split(".").pop().toUpperCase()}</div>
+        <div class="meta">
+          <b>${esc(d.type)}</b>
+          <small>${d.file==="—"?"No file uploaded":esc(d.file)+" · "+d.size+" · "+d.on}</small>
+          ${d.remarks?`<small style="color:var(--red)">Office note: ${esc(d.remarks)}</small>`:""}
+        </div>
+        <div class="act">
+          ${badge(d.status)}
+          ${d.status==="verified"?"":`<button class="btn sm ghost" onclick="upload(${d.id})">${d.status==="missing"?"Upload":"Re-upload"}</button>`}
+        </div>
+      </div>`).join("")}
+  </div>`;
+}
+
+function vPay(){
+  const p = DB.payment;
+  if(p.status==="paid"){
+    return `
+    <div class="notice good" style="margin-bottom:16px"><div>✓</div><div><b>Fees received</b>Your receipt is below. Keep a copy for your records.</div></div>
+    <div class="card"><div class="card-b">
+      <div class="receipt">
+        <div class="rh">
+          <div><b style="font-family:'Bricolage Grotesque';font-size:16px">Fee receipt</b>
+            <div class="tiny muted mono">${p.receipt_no}</div></div>
+          <svg width="30" height="30" viewBox="0 0 24 24"><use href="#star8" style="fill:#B08948;stroke:#B08948;stroke-width:1.4"/></svg>
+        </div>
+        <div class="line"><span class="muted">Pilgrim</span><span>${DB.me.name}</span></div>
+        <div class="line"><span class="muted">Application</span><span class="mono">${DB.application.application_no}</span></div>
+        <div class="line"><span class="muted">Paid on</span><span>${p.paid_at}</span></div>
+        <div class="line"><span class="muted">Mode</span><span>${p.mode}</span></div>
+        <div class="line"><span class="muted">Reference</span><span class="mono">${p.reference_no}</span></div>
+        <div style="height:10px"></div>
+        ${DB.fees.map(f=>`<div class="line"><span class="muted">${f.label}</span><span class="mono">${inr(f.amt)}</span></div>`).join("")}
+        <div class="line tot"><span>Total paid</span><span class="mono">${inr(FEE_TOTAL)}</span></div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:9px">
+        <button class="btn ghost" onclick="toast('Receipt downloaded (demo)')">Download PDF</button>
+        <button class="btn ghost" onclick="window.print()">Print</button>
+      </div>
+    </div></div>`;
+  }
+  return `
+  <div class="grid g2">
+    <div class="card">
+      <div class="card-h"><h3>Fee breakdown</h3><span class="right">${badge('pending')}</span></div>
+      <div class="card-b">
+        ${DB.fees.map(f=>`<div class="line" style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #F1EBE1"><span>${f.label}</span><span class="mono">${inr(f.amt)}</span></div>`).join("")}
+        <div style="display:flex;justify-content:space-between;padding-top:13px;font-weight:700;font-size:16px"><span>Total due</span><span class="mono">${inr(FEE_TOTAL)}</span></div>
+        <div class="notice warn" style="margin-top:16px"><div>!</div><div><b>Due by 31 August 2026</b>Applications without fees are not sent for allotment.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Record your payment</h3></div>
+      <div class="card-b">
+        <p class="tiny muted" style="margin-top:0">Pay by NEFT or cheque to the Haj Committee account, then enter the details here. The office confirms it and issues your receipt.</p>
+        <label class="field"><span>Payment mode</span>
+          <select id="pmode"><option>NEFT / RTGS</option><option>Cheque</option><option>Demand draft</option><option>Cash at office</option></select>
+        </label>
+        <label class="field"><span>Amount</span><input value="${inr(FEE_TOTAL)}" disabled></label>
+        <label class="field"><span>Reference or cheque number</span><input id="pref" placeholder="e.g. SBIN0421889"></label>
+        <button class="btn green" onclick="submitPay()">Submit for confirmation</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function vTravel(){
+  if(!DB.accommodation){
+    return `<div class="card"><div class="empty">
+      ${star('off')}
+      <b>Room and flight not allotted yet</b>
+      <p style="max-width:44ch;margin:6px auto 0">Allotment happens after your documents are verified and your fees are confirmed. You will get a notification here the moment it is done.</p>
+      <button class="btn ghost" style="margin-top:16px" onclick="go('dash')">Back to journey</button>
+    </div></div>`;
+  }
+  const a=DB.accommodation, t=DB.transport;
+  return `
+  <div class="notice good" style="margin-bottom:16px"><div>✓</div><div><b>Allotment done</b>Carry a printed copy of this page with your passport.</div></div>
+  <div class="grid g2">
+    <div class="card">
+      <div class="card-h"><h3>Accommodation</h3><span class="right badge b-info">Makkah</span></div>
+      <div class="card-b"><dl class="kv">
+        <dt>Building</dt><dd>${a.building}</dd>
+        <dt>Room</dt><dd class="mono">${a.room}</dd>
+        <dt>Area</dt><dd>${a.city}</dd>
+        <dt>Check in</dt><dd>${a.in}</dd>
+        <dt>Check out</dt><dd>${a.out}</dd>
+      </dl></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Flight</h3><span class="right badge b-info">Outbound</span></div>
+      <div class="card-b"><dl class="kv">
+        <dt>Carrier</dt><dd>${t.carrier}</dd>
+        <dt>PNR</dt><dd class="mono">${t.pnr}</dd>
+        <dt>Departs</dt><dd>${t.dep}</dd>
+        <dt>From</dt><dd>${t.from}</dd>
+        <dt>To</dt><dd>${t.to}</dd>
+      </dl></div>
+    </div>
+  </div>`;
+}
+
+function vProfile(){
+  const m=DB.me;
+  return `
+  <div class="grid g2">
+    <div class="card">
+      <div class="card-h"><h3>Personal details</h3></div>
+      <div class="card-b">
+        <label class="field"><span>Full name (as on passport)</span><input value="${m.name}"></label>
+        <div class="grid g2" style="gap:0 14px">
+          <label class="field"><span>Date of birth</span><input type="date" value="${m.dob}"></label>
+          <label class="field"><span>Gender</span><select><option>Male</option><option>Female</option></select></label>
+        </div>
+        <label class="field"><span>Mobile number</span><input value="${m.phone}"></label>
+        <label class="field"><span>Email</span><input value="${m.email}"></label>
+        <label class="field"><span>Emergency contact</span><input value="${m.emergency}"></label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Address & identity</h3></div>
+      <div class="card-b">
+        <label class="field"><span>Address</span><textarea rows="2">${m.address}</textarea></label>
+        <div class="grid g2" style="gap:0 14px">
+          <label class="field"><span>City</span><input value="${m.city}"></label>
+          <label class="field"><span>Pincode</span><input value="${m.pincode}"></label>
+        </div>
+        <label class="field"><span>Passport number</span><input class="mono" value="${m.passport_no}"></label>
+        <label class="field"><span>Passport expiry</span><input type="date" value="${m.passport_expiry}"></label>
+        <label class="field locked"><span>Aadhaar number</span><input value="${m.aadhaar_no}" disabled></label>
+        <button class="btn" onclick="toast('Profile saved (demo)')">Save changes</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function vNoti(){
+  return `
+  <div class="card">
+    <div class="card-h"><h3>Notifications</h3>
+      <button class="btn ghost sm right" onclick="DB.notifications.forEach(n=>n.read=true);render();toast('All marked as read')">Mark all read</button>
+    </div>
+    ${DB.notifications.map(n=>`
+      <div class="noti ${n.read?'read':'unread'}" onclick="DB.notifications.find(x=>x.id===${n.id}).read=true;render()" style="cursor:pointer">
+        <div class="pip"></div>
+        <div><b>${esc(n.title)}</b><p>${esc(n.body)}</p></div>
+        <time>${n.when}</time>
+      </div>`).join("")}
+  </div>`;
+}
+
+/* ===================== ADMIN VIEWS ====================== */
+function vAdash(){
+  const byStatus = k => DB.allApps.filter(a=>a.status===k).length;
+  return `
+  <div class="grid g4">
+    <div class="card stat"><span>Pilgrims</span><b>412</b><small>registered this season</small></div>
+    <div class="card stat"><span>Under review</span><b>${byStatus('under_review')+byStatus('submitted')}</b><small>waiting on office</small></div>
+    <div class="card stat"><span>Docs to verify</span><b>${DB.documents.filter(d=>d.status==='pending').length+7}</b><small>across all applications</small></div>
+    <div class="card stat"><span>Collected</span><b style="font-size:21px">₹99.0L</b><small>${DB.pendingPayments.length} awaiting confirmation</small></div>
+  </div>
+
+  <div class="grid g2 mt">
+    <div class="card">
+      <div class="card-h"><h3>Applications by stage</h3></div>
+      <div class="card-b">
+        ${[["Draft",8,"b-mute"],["Submitted",34,"b-info"],["Under review",61,"b-wait"],["Approved",298,"b-ok"],["Rejected",11,"b-no"]].map(([l,n,c])=>`
+          <div style="display:flex;align-items:center;gap:12px;padding:7px 0">
+            <span style="width:110px" class="tiny">${l}</span>
+            <div style="flex:1;height:7px;background:var(--sand);border-radius:20px;overflow:hidden">
+              <div style="width:${(n/298*100).toFixed(0)}%;height:100%;background:var(--${c==='b-ok'?'ok':c==='b-no'?'red':c==='b-wait'?'amber':'brass'})"></div>
+            </div>
+            <span class="mono tiny" style="width:34px;text-align:right">${n}</span>
+          </div>`).join("")}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Needs action today</h3></div>
+      <div class="todo-item"><div class="n">${star('now')}</div><div><b>${DB.pendingPayments.length} payments to confirm</b><small>Entered by pilgrims, not yet verified</small></div><button class="btn sm" onclick="go('apay')">Open</button></div>
+      <div class="todo-item"><div class="n">${star('now')}</div><div><b>Document queue</b><small>Passport and photo checks pending</small></div><button class="btn sm" onclick="go('averify')">Open</button></div>
+      <div class="todo-item"><div class="n">${star('now')}</div><div><b>${byStatus('under_review')} applications to decide</b><small>All documents verified, fees received</small></div><button class="btn sm" onclick="go('aapps')">Open</button></div>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <div class="card-h"><h3>Latest applications</h3><button class="btn ghost sm right" onclick="go('aapps')">See all</button></div>
+    ${appTable(DB.allApps.slice(0,4))}
+  </div>`;
+}
+
+function appTable(rows){
+  if(!rows.length) return `<div class="empty"><b>No applications match</b>Try clearing the filters.</div>`;
+  return `<table>
+    <thead><tr><th>Application</th><th>Pilgrim</th><th>District</th><th>Docs</th><th>Fees</th><th>Status</th><th></th></tr></thead>
+    <tbody>${rows.map(a=>`
+      <tr class="rowlink" onclick="openApp('${a.no}')">
+        <td class="mono">${a.no}</td>
+        <td><b>${esc(a.name)}</b><div class="tiny muted">${a.cat} · ${a.on}</div></td>
+        <td>${a.city}</td>
+        <td class="mono tiny">${a.docs}</td>
+        <td>${badge(a.pay)}</td>
+        <td>${badge(a.status)}</td>
+        <td style="text-align:right;color:var(--ink-40)">→</td>
+      </tr>`).join("")}
+    </tbody></table>`;
+}
+
+function vAapps(){
+  let rows = DB.allApps.filter(a=>{
+    const q = S.filter.toLowerCase();
+    const okQ = !q || a.name.toLowerCase().includes(q) || a.no.toLowerCase().includes(q);
+    const okS = !S.fstatus || a.status===S.fstatus;
+    return okQ && okS;
+  });
+  return `
+  <div class="card">
+    <div class="card-h" style="flex-wrap:wrap">
+      <div class="filters">
+        <input placeholder="Search name or application number" value="${esc(S.filter)}" oninput="S.filter=this.value;render();document.querySelector('.filters input').focus()">
+        <select onchange="S.fstatus=this.value;render()">
+          <option value="">All statuses</option>
+          <option value="submitted" ${S.fstatus==='submitted'?'selected':''}>Submitted</option>
+          <option value="under_review" ${S.fstatus==='under_review'?'selected':''}>Under review</option>
+          <option value="approved" ${S.fstatus==='approved'?'selected':''}>Approved</option>
+          <option value="rejected" ${S.fstatus==='rejected'?'selected':''}>Rejected</option>
+        </select>
+      </div>
+      <span class="right tiny muted">${rows.length} of ${DB.allApps.length}</span>
+    </div>
+    ${appTable(rows)}
+  </div>`;
+}
+
+function vAppDetail(){
+  const a = DB.allApps.find(x=>x.no===S.sel);
+  const isMine = a.no===DB.application.application_no;
+  const docs = isMine ? DB.documents : DB.documents.map(d=>({...d,status:"verified",remarks:""}));
+  const canDecide = docs.every(d=>d.status==="verified") && (isMine ? DB.payment.status==="paid" : a.pay==="paid");
+  return `
+  <button class="btn ghost sm" onclick="go('aapps')">← Back to applications</button>
+  <div class="grid g2 mt">
+    <div class="card">
+      <div class="card-h"><h3>${esc(a.name)}</h3><span class="right">${badge(a.status)}</span></div>
+      <div class="card-b"><dl class="kv">
+        <dt>Application</dt><dd class="mono">${a.no}</dd>
+        <dt>Category</dt><dd>${a.cat}</dd>
+        <dt>District</dt><dd>${a.city}</dd>
+        <dt>Submitted</dt><dd>${a.on} 2026</dd>
+        <dt>Fees</dt><dd>${badge(isMine?DB.payment.status:a.pay)}</dd>
+      </dl></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Decision</h3></div>
+      <div class="card-b">
+        ${canDecide
+          ? `<div class="notice good" style="margin-bottom:14px"><div>✓</div><div><b>Ready to decide</b>All documents verified and fees received.</div></div>`
+          : `<div class="notice warn" style="margin-bottom:14px"><div>!</div><div><b>Not ready yet</b>Finish document verification and fee confirmation first.</div></div>`}
+        <label class="field"><span>Remarks for the pilgrim</span><textarea rows="3" id="decnote" placeholder="Shown to the pilgrim in their notifications"></textarea></label>
+        <div style="display:flex;gap:9px">
+          <button class="btn green" ${canDecide?"":"disabled"} onclick="decide('${a.no}','approved')">Approve application</button>
+          <button class="btn danger" ${canDecide?"":"disabled"} onclick="decide('${a.no}','rejected')">Reject</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <div class="card-h"><h3>Documents</h3><span class="right tiny muted">${docs.filter(d=>d.status==='verified').length} of ${docs.length} verified</span></div>
+    ${docs.map(d=>`
+      <div class="docrow">
+        <div class="fi">${d.file==="—"?"—":d.file.split(".").pop().toUpperCase()}</div>
+        <div class="meta"><b>${esc(d.type)}</b><small>${d.file==="—"?"Not uploaded":esc(d.file)+" · "+d.size}</small></div>
+        <div class="act">
+          ${badge(d.status)}
+          ${isMine && (d.status==="pending")
+            ? `<button class="btn sm" onclick="verifyDoc(${d.id},'verified')">Verify</button>
+               <button class="btn sm danger" onclick="verifyDoc(${d.id},'rejected')">Reject</button>`
+            : `<button class="btn sm ghost" onclick="toast('Opening ${esc(d.file)} (demo)')">View</button>`}
+        </div>
+      </div>`).join("")}
+  </div>`;
+}
+
+function vAverify(){
+  const q = DB.documents.filter(d=>d.status==="pending" || d.status==="rejected");
+  return `
+  <div class="card">
+    <div class="card-h"><h3>Documents waiting for you</h3><span class="right badge b-wait">${q.length}</span></div>
+    ${q.length? q.map(d=>`
+      <div class="docrow">
+        <div class="fi">${d.file==="—"?"—":d.file.split(".").pop().toUpperCase()}</div>
+        <div class="meta">
+          <b>${esc(d.type)}</b>
+          <small><span class="mono">${DB.application.application_no}</span> · ${DB.me.name} · ${esc(d.file)}</small>
+        </div>
+        <div class="act">
+          ${badge(d.status)}
+          <button class="btn sm ghost" onclick="toast('Opening ${esc(d.file)} (demo)')">View</button>
+          <button class="btn sm" onclick="verifyDoc(${d.id},'verified')">Verify</button>
+          <button class="btn sm danger" onclick="verifyDoc(${d.id},'rejected')">Reject</button>
+        </div>
+      </div>`).join("")
+    : `<div class="empty"><b>Queue is clear</b>Nothing waiting for verification right now.</div>`}
+  </div>`;
+}
+
+function vApay(){
+  const mine = DB.payment.status==="pending" && DB.payment.reference_no
+    ? [{no:DB.application.application_no, name:DB.me.name, amt:FEE_TOTAL, mode:DB.payment.mode, ref:DB.payment.reference_no, on:"Today", live:true}]
+    : [];
+  const rows = [...mine, ...DB.pendingPayments];
+  return `
+  <div class="card">
+    <div class="card-h"><h3>Payments waiting for confirmation</h3><span class="right badge b-wait">${rows.length}</span></div>
+    ${rows.length?`
+    <table>
+      <thead><tr><th>Application</th><th>Pilgrim</th><th>Amount</th><th>Mode</th><th>Reference</th><th>Entered</th><th></th></tr></thead>
+      <tbody>${rows.map(p=>`
+        <tr>
+          <td class="mono">${p.no}</td>
+          <td>${esc(p.name)}</td>
+          <td class="mono">${inr(p.amt)}</td>
+          <td>${p.mode}</td>
+          <td class="mono tiny">${esc(p.ref)}</td>
+          <td class="tiny muted">${p.on}</td>
+          <td style="text-align:right">
+            ${p.live
+              ? `<button class="btn sm green" onclick="confirmPay()">Confirm</button>`
+              : `<button class="btn sm ghost" onclick="toast('Confirmed ${p.no} (demo)')">Confirm</button>`}
+          </td>
+        </tr>`).join("")}
+      </tbody>
+    </table>`:`<div class="empty"><b>No payments waiting</b>New entries from pilgrims will show up here.</div>`}
+  </div>`;
+}
+
+function vAbroad(){
+  return `
+  <div class="grid g2">
+    <div class="card">
+      <div class="card-h"><h3>Send an announcement</h3></div>
+      <div class="card-b">
+        <label class="field"><span>Send to</span><select><option>All pilgrims</option><option>Ahmedabad district</option><option>Approved applications only</option><option>Pilgrims with fees pending</option></select></label>
+        <label class="field"><span>Title</span><input id="btitle" placeholder="e.g. Medical camp on 24 August"></label>
+        <label class="field"><span>Message</span><textarea id="bbody" rows="4" placeholder="Keep it short. This appears in the pilgrim's notifications."></textarea></label>
+        <button class="btn green" onclick="broadcast()">Send announcement</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Sent earlier</h3></div>
+      ${DB.broadcasts.map(b=>`
+        <div class="noti read"><div class="pip"></div>
+          <div><b>${esc(b.title)}</b><p>Sent to ${b.to}</p></div><time>${b.when}</time></div>`).join("")}
+    </div>
+  </div>`;
+}
+
+/* ======================= ACTIONS ======================== */
+function enter(role){ S.role=role; S.route = role==="admin"?"adash":"dash"; render(); }
+function signout(){ S.role=null; S.route="dash"; render(); }
+function go(r){ S.route=r; S.sidebarOpen=false; window.scrollTo(0,0); render(); }
+function openApp(no){ S.sel=no; S.route="appdetail"; window.scrollTo(0,0); render(); }
+
+function upload(id){
+  const d = DB.documents.find(x=>x.id===id);
+  d.status="pending"; d.file = d.file==="—" ? "medical_certificate.pdf" : d.file;
+  d.size="734 KB"; d.remarks=""; d.on="Today";
+  render(); toast("Uploaded — the office will check it");
+}
+
+function verifyDoc(id,st){
+  const d = DB.documents.find(x=>x.id===id);
+  d.status=st;
+  d.remarks = st==="rejected" ? "Not clear enough. Please upload a sharper scan." : "";
+  DB.notifications.unshift({
+    id:Date.now(), title: st==="verified"?`${d.type} verified`:`${d.type} rejected`,
+    body: st==="verified" ? "This document has been accepted." : d.remarks,
+    when:"Now", read:false
+  });
+  render(); toast(st==="verified"?"Document verified":"Document rejected — pilgrim notified");
+}
+
+function submitPay(){
+  const ref = $("#pref").value.trim();
+  if(!ref){ toast("Enter the reference or cheque number"); $("#pref").focus(); return; }
+  DB.payment.mode = $("#pmode").value;
+  DB.payment.reference_no = ref;
+  render(); toast("Sent to the office for confirmation");
+}
+
+function confirmPay(){
+  DB.payment.status="paid";
+  DB.payment.receipt_no="RCPT-2026-00871";
+  DB.payment.paid_at="19 Aug 2026";
+  DB.notifications.unshift({id:Date.now(),title:"Fees confirmed",body:"Your receipt RCPT-2026-00871 is ready to download.",when:"Now",read:false});
+  render(); toast("Payment confirmed — receipt issued");
+}
+
+function decide(no,st){
+  const a = DB.allApps.find(x=>x.no===no);
+  a.status = st;
+  if(no===DB.application.application_no){
+    DB.application.status = st;
+    if(st==="approved"){
+      DB.accommodation = {building:"Burj Al Mashaer, Al Aziziyah", room:"B-412", city:"Makkah", in:"12 May 2027", out:"04 Jun 2027"};
+      DB.transport = {carrier:"Saudia SV-3821", pnr:"QK7T2M", dep:"09 May 2027, 03:40", from:"Ahmedabad (AMD)", to:"Jeddah (JED)"};
+    }
+    DB.notifications.unshift({
+      id:Date.now(),
+      title: st==="approved"?"Application approved":"Application rejected",
+      body: st==="approved"?"Your room and flight details are now available under Room & travel.":"See the office remarks for the reason.",
+      when:"Now", read:false
+    });
+  }
+  render(); toast(st==="approved"?"Approved — pilgrim notified":"Rejected — pilgrim notified");
+}
+
+function broadcast(){
+  const t=$("#btitle").value.trim();
+  if(!t){ toast("Give the announcement a title"); $("#btitle").focus(); return; }
+  DB.broadcasts.unshift({title:t, when:"Now", to:"All pilgrims"});
+  DB.notifications.unshift({id:Date.now(),title:t,body:$("#bbody").value||"—",when:"Now",read:false});
+  render(); toast("Announcement sent to all pilgrims");
+}
+
+/* ======================= ROUTER ========================= */
+function routeView(){
+  const map = {
+    dash:vDash, app:vApp, docs:vDocs, pay:vPay, travel:vTravel, profile:vProfile, noti:vNoti,
+    adash:vAdash, aapps:vAapps, appdetail:vAppDetail, averify:vAverify, apay:vApay, abroad:vAbroad
+  };
+  return (map[S.route]||vDash)();
+}
+function render(){ $("#root").innerHTML = S.role ? shell() : loginView(); }
+render();
+</script>
+</body>
+</html>
